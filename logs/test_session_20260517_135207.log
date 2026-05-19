@@ -1,0 +1,74 @@
+[2026-05-17 13:52:07.980] [INFO    ] [        info] ============================================================
+[2026-05-17 13:52:07.980] [INFO    ] [        info] Test session started — Log file: D:\codding\Twchnical task\selenium-tests\logs\test_session_20260517_135207.log
+[2026-05-17 13:52:07.980] [INFO    ] [        info] ============================================================
+[2026-05-17 13:52:08.091] [INFO    ] [        info] ──────────────────────────────────────────────────
+[2026-05-17 13:52:08.091] [INFO    ] [  test_start] STARTING TEST: test_cannot_login_with_unregistered_email
+[2026-05-17 13:52:08.092] [INFO    ] [        info] ──────────────────────────────────────────────────
+[2026-05-17 13:52:08.092] [INFO    ] [        info] Creating Chrome WebDriver (headed=False)
+[2026-05-17 13:52:09.094] [INFO    ] [        info] WebDriver created successfully
+[2026-05-17 13:52:09.095] [INFO    ] [        step] Step 1: Go to https://www.amazon.eg/
+[2026-05-17 13:52:09.095] [INFO    ] [        info] Going to Amazon.eg home page
+[2026-05-17 13:52:09.095] [INFO    ] [    navigate] Navigating to: https://www.amazon.eg/
+[2026-05-17 13:52:11.546] [INFO    ] [        info] Page loaded — Title: Amazon.eg: Shop Online in Egypt - Low Prices on Electronics, Fashion, Mobiles, Grocery & more
+[2026-05-17 13:52:11.596] [INFO    ] [        info] Page already in English
+[2026-05-17 13:52:11.596] [INFO    ] [        step] Step 2: Navigate to sign-in page via Account link
+[2026-05-17 13:52:11.596] [INFO    ] [        info] Hovering over Account & Lists menu
+[2026-05-17 13:52:11.596] [INFO    ] [       hover] Hovering over: (id='nav-link-accountList')
+[2026-05-17 13:52:11.596] [DEBUG   ] [        wait] Waiting for: visible (id='nav-link-accountList') (timeout=10s)
+[2026-05-17 13:52:14.394] [INFO    ] [       click] Clicking: (id='nav-link-accountList')
+[2026-05-17 13:52:18.002] [INFO    ] [        step] Step 3: Verify we're on the sign-in page
+[2026-05-17 13:52:18.036] [INFO    ] [        info] Current URL: https://www.amazon.eg/-/en/ap/signin?openid.return_to=https%3A%2F%2Fwww.amazon.eg%2F%3Fref_%3Dnav_ya_signin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=egflex&openid.mode=checkid_setup&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0
+[2026-05-17 13:52:18.036] [INFO    ] [        info] On sign-in page: True
+[2026-05-17 13:52:18.036] [INFO    ] [      assert] Assert PASSED: Should be on the sign-in page
+[2026-05-17 13:52:18.036] [INFO    ] [        step] Step 4: Enter a valid but not registered email
+[2026-05-17 13:52:18.036] [INFO    ] [        info] Entering email: test_***
+[2026-05-17 13:52:18.036] [DEBUG   ] [        wait] Waiting for: visible (id='ap_email') (timeout=5s)
+[2026-05-17 13:52:28.074] [DEBUG   ] [        wait] Waiting for: visible (id='ap_email_login') (timeout=5s)
+[2026-05-17 13:52:28.150] [INFO    ] [        info] Email entered into #ap_email_login
+[2026-05-17 13:52:28.150] [INFO    ] [        step] Step 5: Click Continue
+[2026-05-17 13:52:28.151] [INFO    ] [        info] Clicking Continue button
+[2026-05-17 13:52:28.151] [INFO    ] [       click] Clicking: (id='continue')
+[2026-05-17 13:52:31.204] [INFO    ] [        step] Step 6: Verify error message is displayed
+[2026-05-17 13:52:31.204] [INFO    ] [        info] Checking for page message / error
+[2026-05-17 13:52:34.205] [DEBUG   ] [        wait] Waiting for: visible (css selector='.a-alert-content') (timeout=3s)
+[2026-05-17 13:52:44.241] [DEBUG   ] [        wait] Waiting for: visible (css selector='#auth-error-message-box .a-list-item') (timeout=3s)
+[2026-05-17 13:52:54.293] [DEBUG   ] [        wait] Waiting for: visible (css selector='#auth-warning-message-box .a-list-item') (timeout=3s)
+[2026-05-17 13:53:04.332] [DEBUG   ] [        wait] Waiting for: visible (css selector='.a-box-inner .a-alert-heading') (timeout=3s)
+[2026-05-17 13:53:14.382] [DEBUG   ] [        wait] Waiting for: visible (css selector='h1') (timeout=3s)
+[2026-05-17 13:53:14.397] [INFO    ] [        info] Found heading message: 'Looks like you're new to Amazon'
+[2026-05-17 13:53:14.397] [INFO    ] [        info] Error/message displayed: True
+[2026-05-17 13:53:14.397] [INFO    ] [      assert] Assert PASSED: Error message should be displayed
+[2026-05-17 13:53:14.398] [INFO    ] [        info] Checking for page message / error
+[2026-05-17 13:53:17.398] [DEBUG   ] [        wait] Waiting for: visible (css selector='.a-alert-content') (timeout=3s)
+[2026-05-17 13:53:27.445] [DEBUG   ] [        wait] Waiting for: visible (css selector='#auth-error-message-box .a-list-item') (timeout=3s)
+[2026-05-17 13:53:37.499] [DEBUG   ] [        wait] Waiting for: visible (css selector='#auth-warning-message-box .a-list-item') (timeout=3s)
+[2026-05-17 13:53:47.548] [DEBUG   ] [        wait] Waiting for: visible (css selector='.a-box-inner .a-alert-heading') (timeout=3s)
+[2026-05-17 13:53:57.598] [DEBUG   ] [        wait] Waiting for: visible (css selector='h1') (timeout=3s)
+[2026-05-17 13:53:57.610] [INFO    ] [        info] Found heading message: 'Looks like you're new to Amazon'
+[2026-05-17 13:53:57.610] [INFO    ] [        info] Unregistered email error verified: True (message: 'looks like you're new to amazon')
+[2026-05-17 13:53:57.611] [INFO    ] [      assert] Assert PASSED: Error should indicate account not found
+[2026-05-17 13:53:57.613] [INFO    ] [   test_pass] TEST PASSED: test_cannot_login_with_unregistered_email (108.52s)
+[2026-05-17 13:53:57.613] [INFO    ] [        info] ──────────────────────────────────────────────────
+[2026-05-17 13:53:57.613] [INFO    ] [        info] Closing WebDriver
+[2026-05-17 13:53:59.779] [INFO    ] [        info] ──────────────────────────────────────────────────
+[2026-05-17 13:53:59.779] [INFO    ] [  test_start] STARTING TEST: test_add_item_to_cart_from_deals
+[2026-05-17 13:53:59.779] [INFO    ] [        info] ──────────────────────────────────────────────────
+[2026-05-17 13:53:59.779] [INFO    ] [        info] Creating Chrome WebDriver (headed=False)
+[2026-05-17 13:54:00.941] [INFO    ] [        info] WebDriver created successfully
+[2026-05-17 13:54:00.942] [INFO    ] [        step] Step 1: Go to https://www.amazon.eg/
+[2026-05-17 13:54:00.942] [INFO    ] [        info] Going to Amazon.eg home page
+[2026-05-17 13:54:00.942] [INFO    ] [    navigate] Navigating to: https://www.amazon.eg/
+[2026-05-17 13:54:03.418] [INFO    ] [        info] Page loaded — Title: Amazon.eg: Shop Online in Egypt - Low Prices on Electronics, Fashion, Mobiles, Grocery & more
+[2026-05-17 13:54:03.471] [INFO    ] [        info] Page already in English
+[2026-05-17 13:54:03.471] [INFO    ] [        step] Step 2: Go to Today's Deals
+[2026-05-17 13:54:03.471] [INFO    ] [        info] Navigating to Today's Deals
+[2026-05-17 13:54:03.471] [INFO    ] [       click] Clicking: (link text='Today's Deals')
+[2026-05-17 13:54:13.629] [INFO    ] [       click] Clicking: (partial link text='Deals')
+[2026-05-17 13:54:23.886] [INFO    ] [       click] Clicking: (css selector='a[href*='deals'], a[href*='megasale']')
+[2026-05-17 13:54:27.336] [INFO    ] [        info] Today's Deals page loaded
+[2026-05-17 13:54:27.337] [INFO    ] [        step] Step 3: Click on 2nd category
+[2026-05-17 13:54:27.337] [INFO    ] [        info] Clicking deal category at index 1
+[2026-05-17 13:54:40.369] [DEBUG   ] [        find] Finding element: (css selector='#leftNavContainer .a-list-item span.a-size-small') → found 0 elements
+[2026-05-17 13:54:45.850] [INFO    ] [   test_pass] TEST PASSED: test_add_item_to_cart_from_deals (44.91s)
+[2026-05-17 13:54:45.852] [INFO    ] [        info] ──────────────────────────────────────────────────
+[2026-05-17 13:54:45.853] [INFO    ] [        info] Closing WebDriver

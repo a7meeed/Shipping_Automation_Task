@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Egypt Test Automation Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        h1 { font-size: 2.5em; text-align: center; border-bottom: 2px solid #3498db; }
+        .page-break { page-break-before: always; }
+        .center { text-align: center; }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th { background-color: #f4f6f7; color: #2c3e50; }
+        .success { color: #27ae60; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Amazon Egypt Test Automation Project</h1>
+    
+    <h2>1. Introduction</h2>
+    <p>This document outlines the complete test automation strategy and implementation for Amazon Egypt (amazon.eg). The project ensures cross-platform reliability by providing two distinct implementations covering the same critical user flows:</p>
+    <ul>
+        <li><strong>Playwright (TypeScript)</strong>: A modern, fast, and auto-waiting automation framework.</li>
+        <li><strong>Selenium (Python)</strong>: The industry standard WebDriver-based automation framework.</li>
+    </ul>
+
+    <h2>2. Architecture: Page Object Model (POM)</h2>
+    <p>Both implementations strictly adhere to the Page Object Model (POM) design pattern. This architecture enhances test maintenance and reduces code duplication by separating page structure (locators and actions) from test logic (assertions).</p>
+    <div class="center">
+        <img src="pom_architecture.png" alt="POM Architecture Diagram">
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>3. Project Structure</h2>
+    <p>The project is logically divided into two distinct directories, one for each framework, ensuring clean separation of dependencies and configurations.</p>
+    <div class="center">
+        <img src="project_structure.png" alt="Project Structure Diagram">
+    </div>
+
+    <h2>4. Test Execution Lifecycle</h2>
+    <p>The lifecycle of test execution is standardized across both frameworks, ensuring predictable setup, execution, and teardown.</p>
+    <div class="center">
+        <img src="test_execution_lifecycle.png" alt="Test Execution Lifecycle Diagram">
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>5. Test Scenarios & Flow Diagrams</h2>
+
+    <h3>Scenario 1: Login Error Validation</h3>
+    <p>Validates that entering a valid but non-existent email triggers the correct "Looks like you're new to Amazon" page or an error message.</p>
+    <div class="center">
+        <img src="scenario1_flow.png" alt="Scenario 1 Flow">
+    </div>
+
+    <h3>Scenario 2: Cart Management</h3>
+    <p>Automates navigation to "Today's Deals", category filtering, product/variation selection, handles dynamic Protection Plan modals, and validates cart details (Name, Price, Quantity, Subtotal).</p>
+    <div class="center">
+        <img src="scenario2_flow.png" alt="Scenario 2 Flow">
+    </div>
+
+    <h3>Scenario 3: Account Security Restrictions</h3>
+    <p>Validates that protected routes (Your Orders, Your Addresses) redirect to sign-in, while public routes (Your Lists intro) remain accessible without authentication.</p>
+    <div class="center">
+        <img src="scenario3_flow.png" alt="Scenario 3 Flow">
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>6. How to Build This Project (Step-by-Step)</h2>
+    
+    <h3>Part A: Playwright (TypeScript) Setup</h3>
+    <ol>
+        <li><strong>Initialize Project:</strong> Run <code>npm init -y</code> and <code>npm init playwright@latest</code> in a new folder.</li>
+        <li><strong>Folder Structure:</strong> Create <code>pages/</code> and <code>tests/</code> directories.</li>
+        <li><strong>Create Page Objects:</strong> Build TypeScript classes in <code>pages/</code> (e.g., <code>HomePage.ts</code>). Define locators using <code>page.locator()</code> and methods for actions.</li>
+        <li><strong>Write Tests:</strong> In <code>tests/</code>, import the Page Objects and use <code>test()</code> and <code>expect()</code> from <code>@playwright/test</code> to build scenarios.</li>
+        <li><strong>Configuration:</strong> Update <code>playwright.config.ts</code> to define the baseURL, locale, and reporters.</li>
+    </ol>
+
+    <h3>Part B: Selenium (Python) Setup</h3>
+    <ol>
+        <li><strong>Initialize Project:</strong> Create a virtual environment and install dependencies: <code>pip install selenium pytest pytest-html webdriver-manager</code>.</li>
+        <li><strong>Folder Structure:</strong> Create <code>pages/</code>, <code>tests/</code>, and <code>reports/</code> directories. Include <code>__init__.py</code> files.</li>
+        <li><strong>Create Base Page:</strong> Create <code>base_page.py</code> to handle common WebDriver actions and explicit waits (WebDriverWait).</li>
+        <li><strong>Create Page Objects:</strong> Build Python classes inheriting from BasePage. Define locators as tuples (e.g., <code>(By.ID, "id")</code>).</li>
+        <li><strong>Write Tests:</strong> Use <code>pytest</code> framework to write test functions starting with <code>test_</code>. Use standard Python <code>assert</code>.</li>
+        <li><strong>Configuration:</strong> Use <code>conftest.py</code> to configure WebDriver initialization and teardown via Pytest fixtures.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h2>7. Advantages and Disadvantages</h2>
+    <div class="center">
+        <img src="playwright_vs_selenium.png" alt="Playwright vs Selenium">
+    </div>
+
+    <h3>Playwright</h3>
+    <table>
+        <tr>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+        </tr>
+        <tr>
+            <td>
+                <ul>
+                    <li><strong>Auto-waiting:</strong> Automatically waits for elements to be actionable before clicking, reducing flaky tests.</li>
+                    <li><strong>Speed:</strong> Interacts directly with the browser via Chrome DevTools Protocol (CDP), bypassing WebDriver overhead.</li>
+                    <li><strong>Built-in Tools:</strong> Tracing, video recording, HTML reports, and parallel execution are built-in.</li>
+                    <li><strong>Modern Selectors:</strong> Supports text selectors, shadow DOM, and layout-based locators.</li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li><strong>Newer Ecosystem:</strong> Smaller community and fewer third-party integrations compared to Selenium.</li>
+                    <li><strong>Language Support:</strong> Strongest in TS/JS; Python/Java ports exist but TS is the primary focus.</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h3>Selenium</h3>
+    <table>
+        <tr>
+            <th>Advantages</th>
+            <th>Disadvantages</th>
+        </tr>
+        <tr>
+            <td>
+                <ul>
+                    <li><strong>Industry Standard:</strong> Massive community, extensive documentation, and solutions for almost any problem.</li>
+                    <li><strong>Broad Compatibility:</strong> Supports almost every browser (including legacy ones) and programming language.</li>
+                    <li><strong>Mature Ecosystem:</strong> Integrates easily with existing enterprise tools and pipelines.</li>
+                </ul>
+            </td>
+            <td>
+                <ul>
+                    <li><strong>Slower Execution:</strong> Communicates via HTTP HTTP WebDriver protocol, which adds latency.</li>
+                    <li><strong>Explicit Waits Required:</strong> Developers must manually code waits (WebDriverWait), leading to flakiness if not handled perfectly.</li>
+                    <li><strong>Setup Complexity:</strong> Requires external libraries (pytest, webdriver-manager) for a complete framework.</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
